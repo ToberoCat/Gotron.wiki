@@ -73,11 +73,6 @@ import { waitForMs } from "gotron/lib/utils/DeviceTools";
 })();
 ````
 
-## API
-
----
-
-
 ## Resources
 
 ---
