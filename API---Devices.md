@@ -19,8 +19,58 @@ Returns a `ExecResult`, which contains the stdout and stderr.
 
 #### Example
 ```typescript
-const { stdout, stderr }= await device.adb("devices");
+const { stdout, stderr } = await device.adb("devices");
 ```
+
+### async shell(command: string): Promise<ExecResult>
+Run a command in the adb shell. The parameter can be any shell command. The execution will look like this: `adb -s <deviceId> shell <command>`
+Returns a `ExecResult`, which contains the stdout and stderr.
+
+#### Example
+```typescript
+const { stdout, stderr } = await device.shell("input text Hello");
+```
+
+### async hierarchy(): Promise<Hierarchy>
+Receive the current app hierarchy. The hierarchy contains the tree structur of the current open activity.
+Returns a instance of the `Hierarchy` class.
+
+#### Example
+````typescript
+const hierarchy = await emulator.hierarchy();
+```
+
+### waitTillBoot(): Promise<void>
+This method returns a promise which will resolve as soon as the device has fully booted. It's recommended to use it always when receiving a device instance.
+
+#### Example
+```typescript
+await emulator.waitTillBoot();
+```
+
+### async screenshot(filePath: string): Promise<void>
+This method will take a screenshot and deploy the screenshot file from the phone to the given filePath. Screenshots will be saved as pngs.
+
+#### Example
+
+```typescript
+await emulator.screenshot("chrome.png");
+```
+
+### get apps(): AppController
+
+Receive the device's app controller. Use it for managing apps. It will be covered in a different wiki
+
+#### Example
+```typescript
+await emulator.apps.killApp("com.android.chrome");
+```
+
+### get inputs(): InputController
+
+Receive the devic's input controller. Use it for clicking, swiping, typing, etc. Will be convered in a different wiki
+
+#### Example
 
 # Devices
 
