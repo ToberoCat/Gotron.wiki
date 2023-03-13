@@ -7,6 +7,7 @@ The enum currently holds:
 - `CAMERA`
 
 # AppElement
+***
 
 ### constructor(device: Device, rawElement)
 Creates a new app element. Reads the rawElement attributes to create the element.
@@ -33,3 +34,54 @@ Types the given text into the element. The element gets clicked before typing au
 
 ###  get rawElement(): SelectedValue
 Gets the raw element
+
+### get index(): string
+Get the index of the element
+
+### get text(): string
+Get the text of the element
+
+### get resourceId(): string
+Get the resourceId of the element
+
+### get className(): string
+Get the classname of the element
+
+### get packageName(): string
+Get the packageName of the element
+
+### get contentDesc(): string
+Get the content description of the element
+
+### get checkable(): boolean
+Get if the element is checkable
+
+### get checked(): boolean
+Get if the element has been checked
+
+### get clickable(): boolean
+Get if the element can be clicked
+
+### get enabled(): boolean
+Get if the element has been enabled
+
+### get focusable(): boolean
+Get if the element is focusable
+
+### get focused(): boolean
+Get if the element is already focused
+
+### get scrollable(): boolean
+Get if the element is scrollable
+
+### get longClickable(): boolean
+Get if you can long click the element
+
+### get password(): boolean
+Get if the elment is a password field
+
+### get selected(): boolean
+Get if the element has been selected
+
+### get bounds(): [Bounds](https://github.com/ToberoCat/Gotron/wiki/API---Utils#bounds)
+Get the element's bounds
