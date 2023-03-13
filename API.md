@@ -1,4 +1,6 @@
 # Gotron API
+***
+
 ## Devices
 When you want to access an android device, you'll have to create a connection between your computer and the device. This can be done with the device class provided by gotron.
 The device class is located at `src/device/Device.ts` and contains some controllers, which we'll cover later on.
