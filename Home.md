@@ -77,4 +77,5 @@ import { waitForMs } from "gotron/lib/utils/DeviceTools";
 
 ---
 
+- [API Docs](wiki)
 - [Examples](examples)
