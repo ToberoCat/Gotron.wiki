@@ -15,7 +15,7 @@ It returns a promise with the emulator.
 
 ##### Example
 ```typescript
-import { Emulator } from "./lib/device/Emulator";
+import { Emulator } from "gotron/lib/device/Emulator";
 
 (async () => {
   const device = await Emulator.connectToEmulator(5555);
@@ -29,7 +29,7 @@ It also returns a promise with the created emulator automatically connected.
 
 ##### Example
 ```typescript
-import { Emulator } from "./lib/device/Emulator";
+import { Emulator } from "gotron/lib/device/Emulator";
 
 (async () => {
   const device = await Emulator.newEmulator(5555, "AVD NAME HERE");
@@ -40,3 +40,14 @@ import { Emulator } from "./lib/device/Emulator";
 #### getInstalledDevices(): Promise<string[]>
 This method lists all available avd names you can start using the `newEmulator(port: number, emulatorId?: string): Promise<Emulator>` method
 It returns a promise containing a array of all available avds.
+
+##### Example
+```typescript
+import { Emulator } from "gotron/lib/device/Emulator";
+
+(async () => {
+  const avd = (await Emulator.getInstalledDevices())[0];
+  const device = await Emulator.newEmulator(5555, avd);
+  // ... Use the device
+})();
+```
