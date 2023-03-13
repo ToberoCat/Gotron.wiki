@@ -9,7 +9,7 @@ To create a device, it isn't recommended to directly create a new instance of it
 
 The Emulator extends the device and has static methods to start a new emulator or connect to an already existing one.
 
-#### connectToEmulator(port: number): Promise<Emulator>
+#### static async connectToEmulator(port: number): Promise<Emulator>
 This method creates a connection between your computer and an already running emulator. The port is the number the emulator listens to. Usually defaults to 5555 when you haven't specificed it.
 It returns a promise with the emulator.
 
@@ -23,7 +23,7 @@ import { Emulator } from "gotron/lib/device/Emulator";
 })();
 ```
 
-#### newEmulator(port: number, emulatorId?: string): Promise<Emulator>
+#### static async newEmulator(port: number, emulatorId?: string): Promise<Emulator>
 This method creates a new emulator listening at the given port. A new emulator will be started this time, where the avd is going to be the emulatorId.
 It also returns a promise with the created emulator automatically connected.
 
@@ -37,7 +37,7 @@ import { Emulator } from "gotron/lib/device/Emulator";
 })();
 ```
 
-#### getInstalledDevices(): Promise<string[]>
+#### static async getInstalledDevices(): Promise<string[]>
 This method lists all available avd names you can start using the `newEmulator(port: number, emulatorId?: string): Promise<Emulator>` method
 It returns a promise containing a array of all available avds.
 
