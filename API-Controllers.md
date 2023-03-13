@@ -47,4 +47,18 @@ Returns a promise with the ExecResult that will resolve when the app has fully l
 ```
 
 ### waitForActivity(activity: Activity, timeout: number = 200): Promise<void>
-This method returns a promise that gets resolved as soon as the required activity has been found. The timeout parameter is the timeout 
+This method returns a promise that gets resolved as soon as the required activity has been found. The timeout parameter is the time that passes before the check for the activity will be rerun
+
+### async isAppInstalled(packageName: string): Promise<boolean>
+Returns a promise with true or false, representing if the app has been installed on this device.
+
+### killApp(packageName: string): Promise<ExecResult>
+This method kills the app with the known package name. Returns a promise with the ExecResult 
+
+#### Example
+```typescript
+  await emulator.apps.killApp(DefaultApps.CHROME);
+```
+
+### async isAppRunning(packageName: string): Promise<boolean>
+This method returns a promise containig true or false. True when the package name is running. False when it isn't
