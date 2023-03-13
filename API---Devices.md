@@ -1,9 +1,28 @@
-# Devices
+# Device class
 ***
 
 When you want to access an android device, you'll have to create a connection between your computer and the device. This can be done with the device class provided by gotron.
 The device class is located at `src/device/Device.ts` and contains some controllers, which we'll cover later on.
 To create a device, it isn't recommended to directly create a new instance of it with the device's serial id. You should use one of the classes gotron provides.
+
+### platformVersion(): Promise<string>
+Gives you the platform version of this device. The platform version is a string.
+
+#### Example
+```typescript
+const platform = await device.platformVersion();
+```
+
+### async adb(command: string): Promise<ExecResult>
+Run a command as this device. The command parameter can be any adb command. The execution will look like this: `adb -s <deviceId> <command>`
+Returns a `ExecResult`, which contains the stdout and stderr.
+
+#### Example
+```typescript
+const { stdout, stderr }= await device.adb("devices");
+```
+
+# Devices
 
 ## Emulator
 ***
