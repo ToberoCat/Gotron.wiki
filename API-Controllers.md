@@ -62,3 +62,21 @@ This method kills the app with the known package name. Returns a promise with th
 
 ### async isAppRunning(packageName: string): Promise<boolean>
 This method returns a promise containig true or false. True when the package name is running. False when it isn't
+
+# FileController
+***
+
+The FileControllerextends from the DeviceActor. The FileController contains methods for controlling file uploads and downloads
+
+### constructor(device: Device)
+Creates a new instance of this controller
+
+### async getFile(deviceFilePath: string, localFilePath: string): Promise<ExecResult> 
+This method will copy the file from the device to your local machine. The deviceFilePath is the location on the device and the localFilePath is the path to the file on your computer (Which may not exit yet). Returns a promise containing the ExecResult
+
+The file will get override if it exists.
+
+### async uploadFile(deviceFilePath: string, localFilePath: string): Promise<ExecResult>
+This method will copy the file from your machine to your device. The deviceFilePath is the location on the device (Which may not exit yet) and the localFilePath is the path to the file on your computer. Returns a promise containing the ExecResult
+
+The file will get override if it exists.
