@@ -53,3 +53,22 @@ import { Emulator } from "gotron/lib/device/Emulator";
   // ... Use the device
 })();
 ```
+
+### USBDevice
+***
+
+A USB Device is connected to your computer using a cable. The device has to have usb debugging enabled for this connection to work.
+
+#### static connectToDevice(serialId: string): USBDevice
+
+Connects to a device with the serialId. Returns a USBDevice instance.
+
+##### Example
+```typescript
+import { USBDevice } from "./lib/device/USBDevice";
+
+(async () => {
+  const device = await USBDevice.connectToDevice("RJSGEH9865");
+  // ... Use the device
+})();
+```
