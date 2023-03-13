@@ -24,4 +24,19 @@ import { Emulator } from "./lib/device/Emulator";
 ```
 
 #### newEmulator(port: number, emulatorId?: string): Promise<Emulator>
-This metod creates a new emulator listening at the given port.
+This method creates a new emulator listening at the given port. A new emulator will be started this time, where the avd is going to be the emulatorId.
+It also returns a promise with the created emulator automatically connected.
+
+##### Example
+```typescript
+import { Emulator } from "./lib/device/Emulator";
+
+(async () => {
+  const device = await Emulator.newEmulator(5555, "AVD NAME HERE");
+  // ... Use the device
+})();
+```
+
+#### getInstalledDevices(): Promise<string[]>
+This method lists all available avd names you can start using the `newEmulator(port: number, emulatorId?: string): Promise<Emulator>` method
+It returns a promise containing a array of all available avds.
